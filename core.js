@@ -233,6 +233,8 @@
     const sold = SS.isSoldOut(p);
     const img = $('#pmImg');
     img.src = SS.imageOf(p); img.alt = SS.altFor(p);
+    const media = img.closest('.product-modal__media');
+    if (media) media.classList.toggle('is-composite', !!p.composite);
     $('#pmIllus').hidden = !SS.isPlaceholder(p);
     $('#pmEyebrow').textContent = CAT_LABEL[p.category] + ' · ' + p.badge;
     $('#pmTitle').textContent = p.name;
@@ -273,13 +275,13 @@
   SS.renderCredits = function () {
     const ul = $('#creditList'); if (!ul) return;
     const extra = [
-      { file: 'sweet-box', note: 'Composite of “sweet potato cups” + “toffee cups” placeholders' },
-      { file: 'dessert-table', note: 'Composite of “pie whole” + “cheesecake slice” + “toffee cups” placeholders' }
+      { file: 'sweet-box', note: 'Illustrative composite built from the “sweet-potato-cups” + “toffee-cups” photos — not a photo of an actual SHERRI SWEETS gift box' },
+      { file: 'dessert-table', note: 'Illustrative composite built from the “hero-pie” + “cheesecake-slice” + “sweet-potato-cups” photos — not a photo of an actual SHERRI SWEETS bundle' }
     ];
     const rows = D.imageCredits.concat(extra).map((c) => {
-      const id = c.pexels || '';
-      const label = id ? `Pexels #${id}` : '';
-      return `<li><strong>${esc(c.file)}</strong> — ${esc(c.note)}${id ? ` · <a href="https://www.pexels.com/photo/${id}/" target="_blank" rel="noopener noreferrer">${label}</a>` : ''}</li>`;
+      const link = c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.label || 'Source')}</a>` : '';
+      const lic = c.license ? ` (${esc(c.license)})` : '';
+      return `<li><strong>${esc(c.file)}</strong> — ${esc(c.note)}${link}${lic}</li>`;
     });
     ul.innerHTML = rows.join('');
   };

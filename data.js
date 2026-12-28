@@ -22,7 +22,7 @@ window.SS_DATA = {
       category: 'pies',
       badge: 'The original',
       image: 'images/pie-whole.webp',
-      alt: 'A whole sweet potato pie with golden crust, decorated with pastry leaves, one slice lifted out (illustrative image)',
+      alt: 'A whole sweet potato pie with a golden crimped crust on a rustic wooden table in warm sunlight (illustrative image)',
       price: 38,
       unit: '9-inch whole pie',
       short: 'Silky roasted sweet potato custard, warm spice, and a flaky golden crust — the slice everyone waits for.',
@@ -36,7 +36,7 @@ window.SS_DATA = {
       category: 'cheesecakes',
       badge: 'Slow-baked',
       image: 'images/cheesecake-slice.webp',
-      alt: 'A tall slice of golden sweet potato cheesecake on a dark plate (illustrative image)',
+      alt: 'A whole glazed orange-gold spiced cheesecake topped with pumpkin seeds and star anise, surrounded by orange slices and warm spices (illustrative image)',
       price: 48,
       unit: '9-inch whole cheesecake',
       short: 'Velvety sweet potato cheesecake on a toasted crumb crust, finished with a whisper of warm spice.',
@@ -50,7 +50,7 @@ window.SS_DATA = {
       category: 'cups',
       badge: 'Little luxuries',
       image: 'images/sweet-potato-cups.webp',
-      alt: 'Individual mini cheesecake cups topped with crumble and caramel on a wooden board (illustrative image)',
+      alt: 'A clear glass cup layered with orange sweet potato custard, golden crumble, whipped cream and a candied leaf topping (illustrative image)',
       price: 22,
       unit: '4-pack',
       short: 'Layers of silky sweet potato cheesecake, buttery crumble, and a cloud of whipped cream in every cup.',
@@ -67,7 +67,7 @@ window.SS_DATA = {
       category: 'cups',
       badge: 'Crunch factor',
       image: 'images/toffee-cups.webp',
-      alt: 'A caramel-toffee cheesecake dessert with a golden toffee garnish (illustrative image)',
+      alt: 'A clear cup layered with vanilla cream, ribbons of amber caramel and a thick golden crumble topping (illustrative image)',
       price: 24,
       unit: '4-pack',
       short: 'Buttery vanilla cheesecake, ribbons of dark caramel, and shards of golden toffee for an impossible crunch.',
@@ -84,7 +84,7 @@ window.SS_DATA = {
       category: 'boxes',
       badge: 'Mix & match',
       image: 'images/sweet-box.webp',
-      alt: 'A gift box of sweet potato cheesecake cups and toffee crunch cheesecake cups (illustrative image)',
+      alt: 'Illustrative composite: two arched windows showing a layered sweet potato dessert cup and a caramel-toffee crumble cup, joined by a gold S monogram (illustrative image)',
       price: 62,
       unit: '12 cups · 6 of each',
       short: 'A dozen little cups, half silky sweet potato and half toffee crunch — or make your own mix in the builder.',
@@ -92,6 +92,7 @@ window.SS_DATA = {
       facts: ['12 cups · 6 Sweet Potato + 6 Toffee Crunch', 'Save $7 vs. buying 4-packs', 'Gift note available at checkout'],
       variants: null,
       isBuilder: true,
+      composite: true,
       preset: { size: 'dozen', sp: 6, tc: 6 },
       ctaLabel: 'Customize your mix'
     },
@@ -101,13 +102,14 @@ window.SS_DATA = {
       category: 'boxes',
       badge: 'For a crowd',
       image: 'images/dessert-table.webp',
-      alt: 'A dessert table bundle: sweet potato pie, cheesecake slice, and caramel cheesecake cups (illustrative image)',
+      alt: 'Illustrative composite: three arched windows showing a sliced sweet potato pie, a whole glazed spiced cheesecake and a sweet potato dessert cup, with a gold S monogram (illustrative image)',
       price: 98,
       unit: 'Serves 12–16',
       short: 'The whole dessert table in one box: a whole sweet potato pie, a whole cheesecake, and four cups of joy.',
       description: 'Hosting? This is your answer. One whole Sweet Potato Pie, one whole Sweet Potato Cheesecake, and a 4-pack of Sweet Potato Cheesecake Cups — everything you need to make a room go quiet, then very happy.',
       facts: ['1 whole Sweet Potato Pie', '1 whole Sweet Potato Cheesecake', '4 Sweet Potato Cheesecake Cups', 'Save $10 vs. ordering separately'],
-      variants: null
+      variants: null,
+      composite: true
     }
   ],
 
@@ -302,13 +304,13 @@ window.SS_DATA = {
   chatFallback: "I don't want to guess — that one isn't in my approved info yet. I can pass your question to Sherri's team so a real person follows up. In the meantime, try asking about the menu, prices, the Sweet Box, payment methods, or catering.",
 
   imageCredits: [
-    { file: 'hero-pie', pexels: '5491339', note: 'Sliced pumpkin pie — hero & story' },
-    { file: 'standard-slicing', pexels: '5491338', note: 'Slicing a pumpkin pie' },
-    { file: 'pie-whole', pexels: '5706388', note: 'Whole decorated pumpkin pie' },
-    { file: 'cheesecake-slice', pexels: '30154703', note: 'Slice of pumpkin cheesecake' },
-    { file: 'sweet-potato-cups', pexels: '10460190', note: 'Mini crumble-topped cheesecakes' },
-    { file: 'toffee-cups', pexels: '29583767', note: 'Caramel-toffee cheesecake' },
-    { file: 'story-sweet-potatoes', pexels: '7456548', note: 'Crate of sweet potatoes' },
-    { file: 'ingredients', pexels: '7100619', note: 'Sweet potato puree flat lay' }
+    { file: 'hero-pie', note: 'Sliced sweet potato pie, close-up — hero, story & Dessert Table composite', label: 'Pexels #5491339', url: 'https://www.pexels.com/photo/close-up-photo-of-sliced-pumpkin-pie-5491339/', license: 'Pexels License' },
+    { file: 'pie-whole', note: 'Whole sweet potato pie in warm window light — Sweet Potato Pie card', label: 'Unsplash photo-1606443457823', url: 'https://unsplash.com/s/photos/sweet-potato-pie', license: 'Unsplash License' },
+    { file: 'cheesecake-slice', note: 'Whole glazed spiced cheesecake with pumpkin and orange — Sweet Potato Cheesecake card (visual stand-in)', label: 'Unsplash FTR6E6PxGCU', url: 'https://unsplash.com/photos/a-pumpkin-cheesecake-on-a-platter-surrounded-by-sliced-oranges-FTR6E6PxGCU', license: 'Unsplash License' },
+    { file: 'sweet-potato-cups', note: 'Layered orange custard cup with whipped cream and crumble — Sweet Potato Cheesecake Cups card, Sweet Box & Dessert Table composites', label: 'Unsplash T63GnYAC2oU', url: 'https://unsplash.com/photos/a-dessert-in-a-glass-dish-on-a-napkin-T63GnYAC2oU', license: 'Unsplash License' },
+    { file: 'toffee-cups', note: 'Vanilla cream, caramel ribbons and golden crumble cup — Toffee Crunch Cheesecake Cups card & Sweet Box composite', label: 'Pexels #29625646', url: 'https://www.pexels.com/photo/close-up-photo-of-dessert-1576120/', license: 'Pexels License' },
+    { file: 'standard-slicing', note: 'A slice of sweet potato pie being lifted with a knife — story section', label: 'Pexels #5491338', url: 'https://www.pexels.com/photo/5491338/', license: 'Pexels License' },
+    { file: 'story-sweet-potatoes', note: 'Crate of fresh sweet potatoes', label: 'Pexels #7456548', url: 'https://www.pexels.com/photo/7456548/', license: 'Pexels License' },
+    { file: 'ingredients', note: 'Mashed sweet potato, eggs, warm spices and empty crusts on a counter', label: 'Pexels #7100619', url: 'https://www.pexels.com/photo/7100619/', license: 'Pexels License' }
   ]
 };
