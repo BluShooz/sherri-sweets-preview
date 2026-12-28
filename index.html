@@ -21,15 +21,61 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/intro.css">
   <script src="data.js" defer></script>
   <script src="core.js" defer></script>
   <script src="commerce.js" defer></script>
   <script src="chat.js" defer></script>
   <script src="studio.js" defer></script>
+  <script src="intro.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Site jingle (client-supplied audio intro) -->
+  <audio id="jingleAudio" src="audio/sherri-sweets-jingle.mp3" preload="auto"></audio>
+
+  <!-- Audio intro curtain: shown once per browser session; sound starts only on tap -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introDesc" hidden>
+    <div class="intro__bg" aria-hidden="true">
+      <span class="intro__orb intro__orb--rose"></span>
+      <span class="intro__orb intro__orb--gold"></span>
+      <span class="intro__orb intro__orb--berry"></span>
+      <span class="intro__dots"></span>
+      <span class="intro__spark intro__spark--1">✦</span>
+      <span class="intro__spark intro__spark--2">✦</span>
+      <span class="intro__spark intro__spark--3">✦</span>
+      <span class="intro__spark intro__spark--4">✦</span>
+      <span class="intro__spark intro__spark--5">✦</span>
+      <span class="intro__spark intro__spark--6">✦</span>
+    </div>
+    <div class="intro__inner">
+      <p class="intro__eyebrow">
+        <span class="intro__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        A sweet hello from Sherri's kitchen
+      </p>
+      <div class="intro__emblem">
+        <span class="intro__halo" aria-hidden="true"></span>
+        <svg class="intro__ring" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+          <defs><path id="introRingPath" d="M160,160 m-133,0 a133,133 0 1,1 266,0 a133,133 0 1,1 -266,0"/></defs>
+          <circle cx="160" cy="160" r="155" fill="none" stroke="rgba(251,203,142,.28)" stroke-width="1"/>
+          <text><textPath href="#introRingPath" startOffset="0" textLength="835" lengthAdjust="spacing">SHERRI SWEETS ✦ HANDCRAFTED WITH LOVE ✦ BAKED WITH SOUL ✦ SMALL BATCH ✦ </textPath></text>
+        </svg>
+        <img class="intro__logo" src="images/logo-720.webp" width="720" height="640" alt="">
+      </div>
+      <h2 class="intro__title" id="introTitle">Turn it up, <em>sugar.</em></h2>
+      <p class="intro__desc" id="introDesc">Our signature jingle is the sweetest way in — eighteen seconds of soul before you browse the sweets.</p>
+      <div class="intro__actions">
+        <button class="btn btn--gold intro__play" id="introPlay" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.7a7.5 7.5 0 0 1 0 10.6"/></svg>
+          Play the jingle &amp; step inside
+        </button>
+        <button class="intro__quiet" id="introQuiet" type="button">Enter without sound</button>
+      </div>
+      <p class="intro__fine"><span aria-hidden="true">✦</span> 18-second intro · sound starts when you tap</p>
+    </div>
+  </div>
 
   <!-- Announcement -->
   <div class="announce" role="note" aria-label="Site announcement">
@@ -529,7 +575,7 @@
       <details>
         <summary>Placeholder photography, brand mark &amp; licenses</summary>
         <p>All food images in this preview are representative stock photos from Pexels, used under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels license</a> (free for commercial use, modification allowed, attribution not required). They are not photos of SHERRI SWEETS products, remain the property of their photographers, and carry an “Illustrative image” label in the menu until replaced with real photography. Sweet-box and dessert-table images are composites of those photos.</p>
-        <p><strong>Brand mark:</strong> the SHERRI SWEETS signature logo (pink, gold and plum) is the client-supplied artwork. The full-resolution master is kept in <code>brand/</code>; web-ready transparent WebP/PNG versions, favicons and the apple-touch icon in <code>public/images/logo-*</code> and <code>public/icons/</code> are derived from it.</p>
+        <p><strong>Brand mark &amp; jingle:</strong> the SHERRI SWEETS signature logo (pink, gold and plum) and the 18-second “SHERRI SWEETS JINGLE” audio track are client-supplied artwork. The full-resolution logo master is kept in <code>brand/</code>; web-ready transparent WebP/PNG versions, favicons and the apple-touch icon in <code>public/images/logo-*</code> and <code>public/icons/</code> are derived from it. The jingle is self-hosted at <code>public/audio/sherri-sweets-jingle.mp3</code> and plays only after a visitor taps play.</p>
         <ul id="creditList"></ul>
       </details>
     </div>
@@ -816,6 +862,23 @@
       </div>
     </div>
   </div>
+
+  <!-- Site jingle player (mirrors the intro; expands while playing, collapses when idle) -->
+  <button class="jingle" id="jinglePlayer" type="button" aria-label="Play the SHERRI SWEETS jingle" hidden>
+    <span class="jingle__ring" aria-hidden="true"></span>
+    <span class="jingle__disc" aria-hidden="true">
+      <svg class="jingle__icon jingle__icon--note" viewBox="0 0 24 24"><path d="M9.5 17.5V6.8l9-2v10.4"/><circle cx="6.8" cy="17.5" r="2.7"/><circle cx="15.8" cy="15.2" r="2.7"/></svg>
+      <svg class="jingle__icon jingle__icon--play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+      <svg class="jingle__icon jingle__icon--pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+      <svg class="jingle__icon jingle__icon--replay" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 6.3"/><path d="M20 4.8V11h-6.2"/></svg>
+    </span>
+    <span class="jingle__meta" aria-hidden="true">
+      <span class="jingle__label">Sherri Sweets Jingle</span>
+      <span class="jingle__status" id="jingleStatus">Tap to play · 0:18</span>
+    </span>
+    <span class="jingle__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="jingle__track" aria-hidden="true"><span class="jingle__fill"></span></span>
+  </button>
 
   <!-- Ask Sherri launcher -->
   <button class="chat-launcher" id="chatLauncher" type="button" data-open-chat aria-label="Open Ask Sherri, AI assistant">

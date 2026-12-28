@@ -159,6 +159,7 @@
 
   /* ---------- Boot ---------- */
   SS.initCore();
+  SS.initIntro();
   SS.initCommerce();
   SS.initChat();
   SS.initStudio();
